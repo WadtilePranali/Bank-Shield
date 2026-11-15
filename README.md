@@ -85,11 +85,8 @@ BankShield defines 7 hierarchical roles with strict permission boundaries:
 | Role | Core Responsibilities | Key Permissions |
 |---|---|---|
 | `super_admin` | Platform oversight & system configuration | `*` (All permissions) |
-| `admin` | User management & security policies | `users:*`, `reports:*`, `transactions:reverse` |
 | `branch_manager` | Branch accounts, customers, & operations | `customers:*`, `accounts:*`, `reports:read` |
 | `fraud_analyst` | Alert investigations & account freeze | `fraud:investigate`, `fraud:freeze_account`, `fraud:notes` |
-| `compliance_officer` | Audit trail inspection & regulatory exports | `reports:*`, `customers:kyc_verify` |
-| `teller` | In-branch deposits, withdrawals, & customer lookup | `transactions:create`, `accounts:read` |
 | `customer` | Self-service banking, cards, & transfers | `accounts:read_own`, `transactions:create_own` |
 
 ---
