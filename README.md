@@ -284,6 +284,30 @@ cd ml-service
 
 ---
 
-## 11. License
+## 11. Phase 2: Tool-Grounded Fraud Investigation Agent & Bug Fixes
+
+Implemented a tool-grounded investigation pipeline backed by PaySim transactions loaded into SQLite (`data/bankshield_transactions.db` — 5,000 stratified transactions with pre-transaction signals only) and exposed through FastAPI:
+
+- **Bug Fixes Applied:**
+  - Clamped `block_threshold` in `ml-service/app/models/fraud_detector.py` (`<= 0.95`) so `BLOCK` is reachable instead of `1.1184 > 1.0`.
+  - Fixed `NoneType` crash in `FraudDetector._heuristic` when optional fields are `None`.
+  - Fixed JS `Date.getUTCDay()` (`0=Sun`) vs Python `weekday()` (`0=Mon`) mismatch in `server/src/services/featureService.js`.
+- **Agent Tools (`ml-service/app/agent/tools.py`):**
+  1. `query_transactions`: strictly read-only SQLite URI (`?mode=ro`, `PRAGMA query_only = ON`) with parameterized `?` bindings and identifier allowlisting.
+  2. `get_fraud_score`: executes XGBoost `FraudDetector.predict_risk()` and returns calibrated score, risk level, decision, and triggered rules.
+  3. `explain_score`: runs SHAP `TreeExplainer` to return the top-5 feature attributions and model baseline.
+- **Safety & Grounding (`ml-service/app/agent/investigator.py`):**
+  - Blocks prompt-injection overrides in user questions (`400 PROMPT_INJECTION_BLOCKED`), neutralizes untrusted instruction strings inside SQL `memo` fields, and validates numeric grounding (`verify_grounded_narrative`) so every fact in the plain-English summary traces to tool outputs.
+- **FastAPI Endpoints (`ml-service/app/api/routes/investigate.py`):** `POST /investigate` and `GET /investigate/transactions`.
+
+```powershell
+cd ml-service
+.\venv\Scripts\python.exe -c "from app.agent.db import load_paysim_sample_to_sqlite; print(load_paysim_sample_to_sqlite())"
+.\venv\Scripts\python.exe -m pytest tests/ -v
+```
+
+---
+
+## 12. License
 
 This project is licensed under the MIT License.

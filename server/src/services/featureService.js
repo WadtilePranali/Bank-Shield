@@ -57,8 +57,10 @@ function merchantRisk(category) {
 export const buildFeatureVector = async (txn, meta = {}) => {
   const accountId    = txn.source_account_id ?? txn.destination_account_id;
   const amount       = parseFloat(txn.amount);
-  const hour         = new Date(txn.created_at ?? Date.now()).getUTCHours();
-  const dow          = new Date(txn.created_at ?? Date.now()).getUTCDay();
+  const dt           = new Date(txn.created_at ?? Date.now());
+  const hour         = dt.getUTCHours();
+  // Convert JS getUTCDay() (0=Sun..6=Sat) to Python weekday() (0=Mon..6=Sun)
+  const dow          = (dt.getUTCDay() + 6) % 7;
   const channel      = txn.channel ?? 'api';
   const merchantCat  = txn.merchant_category ?? txn.merchant_name ?? '';
   const deviceFp     = meta.deviceFingerprint ?? txn.device_fingerprint ?? null;

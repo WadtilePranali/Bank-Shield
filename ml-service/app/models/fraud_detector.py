@@ -87,7 +87,11 @@ class FraudDetector:
             try:
                 self.model = joblib.load(model_path)
                 self.flag_threshold  = _load_threshold()
-                self.block_threshold = max(self.flag_threshold + 0.20, _DEFAULT_BLOCK_THRESHOLD)
+                # Ensure block_threshold stays within (0, 1] and never exceeds 0.95
+                self.block_threshold = min(
+                    max(self.flag_threshold + 0.03, _DEFAULT_BLOCK_THRESHOLD),
+                    0.95,
+                )
                 logger.info(
                     f"Loaded XGBoost model from {model_path}  "
                     f"(flag>={self.flag_threshold:.3f}, block>={self.block_threshold:.3f})"
@@ -206,10 +210,14 @@ class FraudDetector:
     # ── Heuristic fallback (used when no model file exists) ──────────────────
     @staticmethod
     def _heuristic(data: dict) -> float:
-        amount  = float(data.get("amount", 0.0))
-        hour    = int(data.get("hour_of_day", 12))
-        vel_1h  = int(data.get("velocity_1h", 1))
-        vel_24h = int(data.get("velocity_24h", 3))
+        def _num(key, default, cast):
+            val = data.get(key)
+            return cast(val) if val is not None else default
+
+        amount  = _num("amount", 0.0, float)
+        hour    = _num("hour_of_day", 12, int)
+        vel_1h  = _num("velocity_1h", 1, int)
+        vel_24h = _num("velocity_24h", 3, int)
         score   = 0.03
 
         # Amount signals

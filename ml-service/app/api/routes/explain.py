@@ -33,6 +33,7 @@ from fastapi.responses import JSONResponse
 from app.schemas.transaction  import TransactionFeatures
 from app.schemas.prediction   import score_to_risk_level
 from app.models.fraud_detector import fraud_detector
+from app.models.signals        import FEATURE_LABELS as _FEATURE_LABELS, feature_label as _label
 
 logger = logging.getLogger("bankshield-ml")
 router = APIRouter()
