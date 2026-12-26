@@ -252,6 +252,14 @@ node smoke_reports_notifications.mjs
 
 ---
 
-## 9. License
+## 9. Phase 0: Repository Hygiene & Baseline (`v0-original`)
+
+- **Security & PII Scan:** Audited working tree, `.env` templates, and full git history for API keys (`AIza`, `sk-`, `hf_`, `ghp_`, `AKIA`), database URIs, credentials, and personal data prior to backup. No cloud API keys were present; `.env` files remain excluded locally.
+- **Excluded via `.gitignore`:** `.env*` secrets (keeping `**/.env.example`), `node_modules/`, Python virtual environments (`venv/`, `.venv/`), caches (`__pycache__/`, `.pytest_cache/`), build outputs (`dist/`, `build/`), raw datasets (`data/raw/`, `datasets/`, `*.csv`, `*.parquet`), local DB/vector stores (`*.db`, `*.sqlite*`, `.chroma/`, `faiss_index/`), serialized model binaries (`*.joblib`, `*.pkl`, `*.pt`, `*.safetensors`), and local report/presentation scratch artifacts.
+- **Baseline Tag:** Tagged `v0-original` before Phase 1 audit and ML/AI engineering work.
+
+---
+
+## 10. License
 
 This project is licensed under the MIT License.
