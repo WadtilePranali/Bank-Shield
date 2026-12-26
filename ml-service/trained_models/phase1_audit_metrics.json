@@ -1,0 +1,209 @@
+{
+  "dataset": "PaySim",
+  "split": {
+    "strategy": "chronological_by_step",
+    "max_step": 743,
+    "val_start_step": 482,
+    "test_start_step": 594,
+    "train_rows": 6039473,
+    "val_rows": 199567,
+    "test_rows": 123580,
+    "train_fraud": 5379,
+    "val_fraud": 1180,
+    "test_fraud": 1654,
+    "scale_pos_weight": 1121.79
+  },
+  "leakage_analysis": {
+    "total_rows": 6362620,
+    "total_fraud": 8213,
+    "fraud_rate": 0.001291,
+    "type_breakdown": {
+      "CASH_IN": {
+        "count": 1399284,
+        "fraud_count": 0,
+        "fraud_rate": 0.0
+      },
+      "CASH_OUT": {
+        "count": 2237500,
+        "fraud_count": 4116,
+        "fraud_rate": 0.00184
+      },
+      "DEBIT": {
+        "count": 41432,
+        "fraud_count": 0,
+        "fraud_rate": 0.0
+      },
+      "PAYMENT": {
+        "count": 2151495,
+        "fraud_count": 0,
+        "fraud_rate": 0.0
+      },
+      "TRANSFER": {
+        "count": 532909,
+        "fraud_count": 4097,
+        "fraud_rate": 0.007688
+      }
+    },
+    "post_orig_zero_rate_in_fraud": 0.9805,
+    "post_orig_zero_rate_in_legit": 0.5668,
+    "exact_drain_count": 8091,
+    "exact_drain_fraud_rate": 0.99098,
+    "non_exact_drain_fraud_count": 195,
+    "transfer_cashout_fraud_rate": 0.00296,
+    "transfer_cashout_dest_zero_after_txn_fraud_rate": 0.70464,
+    "error_balance_orig_zero_rate_in_fraud": 0.9922,
+    "error_balance_dest_nonzero_rate_in_fraud": 0.5938
+  },
+  "leaky_with_post_balances": {
+    "features": [
+      "step",
+      "hour_of_day",
+      "type_enc",
+      "amount",
+      "amount_log",
+      "oldbalanceOrg",
+      "oldbalanceDest",
+      "orig_bal_zero",
+      "dest_bal_zero",
+      "amount_to_orig_ratio",
+      "exact_drain_attempt",
+      "newbalanceOrig",
+      "newbalanceDest",
+      "errorBalanceOrig",
+      "errorBalanceDest"
+    ],
+    "val": {
+      "threshold": 0.6426,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 1180,
+      "fp": 0,
+      "fn": 0,
+      "tn": 198387
+    },
+    "test": {
+      "threshold": 0.6426,
+      "pr_auc": 0.9994,
+      "roc_auc": 0.9998,
+      "precision": 1.0,
+      "recall": 0.9994,
+      "f1": 0.9997,
+      "tp": 1653,
+      "fp": 0,
+      "fn": 1,
+      "tn": 121926
+    },
+    "top_feature_importances": {
+      "exact_drain_attempt": 0.7312,
+      "errorBalanceOrig": 0.1237,
+      "amount_to_orig_ratio": 0.0711,
+      "newbalanceOrig": 0.0523,
+      "amount": 0.0076,
+      "errorBalanceDest": 0.0034,
+      "amount_log": 0.0028,
+      "oldbalanceDest": 0.0018,
+      "newbalanceDest": 0.0015,
+      "oldbalanceOrg": 0.0013,
+      "orig_bal_zero": 0.0012,
+      "dest_bal_zero": 0.0008,
+      "step": 0.0005,
+      "hour_of_day": 0.0004,
+      "type_enc": 0.0004
+    }
+  },
+  "leak_free_pre_txn": {
+    "features": [
+      "step",
+      "hour_of_day",
+      "type_enc",
+      "amount",
+      "amount_log",
+      "oldbalanceOrg",
+      "oldbalanceDest",
+      "orig_bal_zero",
+      "dest_bal_zero",
+      "amount_to_orig_ratio",
+      "exact_drain_attempt"
+    ],
+    "val": {
+      "threshold": 0.9456,
+      "pr_auc": 0.9999,
+      "roc_auc": 1.0,
+      "precision": 0.9992,
+      "recall": 1.0,
+      "f1": 0.9996,
+      "tp": 1180,
+      "fp": 1,
+      "fn": 0,
+      "tn": 198386
+    },
+    "test": {
+      "threshold": 0.9456,
+      "pr_auc": 0.9998,
+      "roc_auc": 1.0,
+      "precision": 0.9988,
+      "recall": 0.9982,
+      "f1": 0.9985,
+      "tp": 1651,
+      "fp": 2,
+      "fn": 3,
+      "tn": 121924
+    },
+    "top_feature_importances": {
+      "exact_drain_attempt": 0.8469,
+      "amount_to_orig_ratio": 0.1054,
+      "amount_log": 0.0101,
+      "oldbalanceOrg": 0.0079,
+      "amount": 0.0078,
+      "type_enc": 0.0067,
+      "dest_bal_zero": 0.0051,
+      "hour_of_day": 0.004,
+      "oldbalanceDest": 0.0028,
+      "step": 0.0018,
+      "orig_bal_zero": 0.0016
+    }
+  },
+  "no_balance_columns_txn_only": {
+    "features": [
+      "step",
+      "hour_of_day",
+      "type_enc",
+      "amount",
+      "amount_log"
+    ],
+    "val": {
+      "threshold": 0.6612,
+      "pr_auc": 0.3015,
+      "roc_auc": 0.9392,
+      "precision": 0.4825,
+      "recall": 0.3161,
+      "f1": 0.382,
+      "tp": 373,
+      "fp": 400,
+      "fn": 807,
+      "tn": 197987
+    },
+    "test": {
+      "threshold": 0.6612,
+      "pr_auc": 0.347,
+      "roc_auc": 0.9324,
+      "precision": 0.5417,
+      "recall": 0.3144,
+      "f1": 0.3979,
+      "tp": 520,
+      "fp": 440,
+      "fn": 1134,
+      "tn": 121486
+    },
+    "top_feature_importances": {
+      "amount_log": 0.2974,
+      "type_enc": 0.2914,
+      "hour_of_day": 0.1998,
+      "amount": 0.1583,
+      "step": 0.0531
+    }
+  }
+}

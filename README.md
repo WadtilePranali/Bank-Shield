@@ -260,6 +260,30 @@ node smoke_reports_notifications.mjs
 
 ---
 
-## 10. License
+## 10. Phase 1: Codebase Audit, PaySim Leakage Analysis & Planning (`PLAN.md`)
+
+A complete line-by-line audit of the application, ML inference pipeline, and PaySim (`6,362,620` transactions, `0.1291%` fraud rate) is documented in [`PLAN.md`](PLAN.md).
+
+### Key Findings Summary
+- **Baseline Synthetic XGBoost (`training_metrics.json`):** Test `ROC-AUC = 0.8862`, **`PR-AUC = 0.3657`**, `Precision = 0.5395`, `Recall = 0.3094`, `F1 = 0.3933` at threshold `0.9184` (`scale_pos_weight = 55.49`).
+- **Identified Bugs:**
+  1. `ml-service/app/models/fraud_detector.py:90`: `block_threshold = max(flag_threshold + 0.20, 0.80)` evaluates to `1.1184 > 1.0`, making `BLOCK` unreachable when `threshold.json` (`0.9184`) is loaded.
+  2. `ml-service/app/models/fraud_detector.py:210`: heuristic fallback crashes (`TypeError`) when `hour_of_day` is `None`.
+  3. `server/src/services/featureService.js:61` vs `ml-service/app/models/preprocessor.py:125`: JS `getUTCDay()` (`0=Sun`) mismatches Python `weekday()` (`0=Mon`).
+- **PaySim Balance-Column Leakage Check (`ml-service/app/training/audit_paysim.py`):**
+  - Chronological `step` split (Train `<=482`, Val `483..594`, Test `>594`) with `PR-AUC`, `Precision`, `Recall`, `F1`, and `ROC-AUC`.
+  - Post-transaction balances (`newbalanceOrig`, `newbalanceDest`) leak simulator cancellation (`70.46%` fraud rate when `newbalanceDest == 0` on `TRANSFER`/`CASH_OUT`).
+  - Even pre-transaction `oldbalanceOrg` reveals PaySim's exact-drain heuristic (`99.10%` of `8,091` rows where `amount ≈ oldbalanceOrg` are fraud). Without balance columns (`step, hour_of_day, type_enc, amount, amount_log` only), test `PR-AUC = 0.3470`, `F1 = 0.3979`, vs misleading `ROC-AUC = 0.9324`.
+
+```powershell
+# Reproduce Phase 1 PaySim audit (requires data/raw/paysim/paysim.csv) and run audit tests
+cd ml-service
+.\venv\Scripts\python.exe -m app.training.audit_paysim
+.\venv\Scripts\python.exe -m pytest tests/test_phase1_audit.py -v
+```
+
+---
+
+## 11. License
 
 This project is licensed under the MIT License.
