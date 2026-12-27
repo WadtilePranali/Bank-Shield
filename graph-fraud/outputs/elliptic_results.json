@@ -1,0 +1,93 @@
+{
+  "dataset": "Elliptic Bitcoin Transaction Graph (separate crypto module)",
+  "graph_stats": {
+    "num_nodes": 203769,
+    "num_directed_edges": 234355,
+    "num_message_passing_edges": 468710,
+    "num_features": 165,
+    "num_illicit_total": 4545,
+    "num_licit_total": 42019,
+    "num_unknown_total": 157205,
+    "cross_step_edges": 0,
+    "splits": {
+      "train_steps": "1..31",
+      "train_labeled": 27615,
+      "train_illicit": 3060,
+      "val_steps": "32..34",
+      "val_labeled": 2279,
+      "val_illicit": 402,
+      "test_steps": "35..49",
+      "test_labeled": 16670,
+      "test_illicit": 1083
+    }
+  },
+  "models": [
+    {
+      "pr_auc": 0.7865,
+      "roc_auc": 0.9118,
+      "illicit_f1": 0.8134,
+      "illicit_precision": 0.9373,
+      "illicit_recall": 0.7184,
+      "threshold": 0.7,
+      "model": "XGBoost (non-graph baseline)",
+      "train_seconds": 3.25
+    },
+    {
+      "pr_auc": 0.2965,
+      "roc_auc": 0.85,
+      "illicit_f1": 0.4416,
+      "illicit_precision": 0.3245,
+      "illicit_recall": 0.6907,
+      "threshold": 0.9,
+      "model": "TabularMLP (non-graph baseline)",
+      "train_seconds": 100.26,
+      "best_val_epoch": 79,
+      "best_val_pr_auc": 0.9332
+    },
+    {
+      "pr_auc": 0.4915,
+      "roc_auc": 0.8726,
+      "illicit_f1": 0.5171,
+      "illicit_precision": 0.4456,
+      "illicit_recall": 0.6159,
+      "threshold": 0.9,
+      "model": "PyG GraphSAGE (2-layer SAGEConv)",
+      "train_seconds": 280.1,
+      "best_val_epoch": 80,
+      "best_val_pr_auc": 0.956
+    }
+  ],
+  "suspicious_clusters": [
+    {
+      "cluster_rank": 1,
+      "num_nodes": 15,
+      "num_edges": 14,
+      "known_illicit_nodes": 11,
+      "known_licit_nodes": 3,
+      "unknown_nodes": 1,
+      "mean_gnn_illicit_prob": 0.1279,
+      "time_steps": [
+        37
+      ],
+      "hub_txId": 13735016,
+      "hub_degree": 11,
+      "density": 0.0667
+    },
+    {
+      "cluster_rank": 2,
+      "num_nodes": 35,
+      "num_edges": 41,
+      "known_illicit_nodes": 6,
+      "known_licit_nodes": 11,
+      "unknown_nodes": 18,
+      "mean_gnn_illicit_prob": 0.3981,
+      "time_steps": [
+        40
+      ],
+      "hub_txId": 98605556,
+      "hub_degree": 24,
+      "density": 0.0345
+    }
+  ],
+  "cluster_visualization_png": "graph-fraud/outputs/suspicious_clusters.png"
+}

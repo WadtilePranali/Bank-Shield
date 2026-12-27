@@ -383,6 +383,37 @@ Per-class test F1 of fine-tuned DistilBERT ranged from `0.7164` (`compromised_ca
 
 ---
 
-## 15. License
+## 15. Phase 6: Graph-Based Fraud Detection (Separate Elliptic Module)
+
+> **Domain Isolation:** Implemented in standalone [graph-fraud/](graph-fraud/README.md) rather than `ml-service/` because Elliptic contains pseudonymous Bitcoin transaction graphs (`203,769` nodes, `234,355` directed edges, `165` features across `49` discrete snapshots, `0` cross-step edges), whereas BankShield's production XGBoost pipeline serves fiat card/UPI/NEFT payments.
+
+### Strict Temporal Split & Commands
+
+- **Train:** `time_step 1..31` (`27,615` labeled; `3,060` illicit) — feature standardization computed solely on `t <= 31`
+- **Validation:** `time_step 32..34` (`2,279` labeled; `402` illicit) — used for early stopping & decision-threshold tuning
+- **Test (future holdout):** `time_step 35..49` (`16,670` labeled; `1,083` illicit)
+
+```powershell
+.\ml-service\venv\Scripts\python.exe graph-fraud/run_experiment.py
+.\ml-service\venv\Scripts\python.exe -m pytest graph-fraud/tests/ -v
+```
+
+### Measured Future-Window Results (`time_step 35..49`)
+
+| Model | PR-AUC | ROC-AUC | Illicit F1 | Precision | Recall | Train Time (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| `XGBoost` (non-graph baseline) | **0.7865** | **0.9118** | **0.8134** | **0.9373** | **0.7184** | 3.25 |
+| `TabularMLP` (non-graph neural baseline) | 0.2965 | 0.8500 | 0.4416 | 0.3245 | 0.6907 | 100.26 |
+| `PyG GraphSAGE` (2-layer `SAGEConv` + skip) | 0.4915 | 0.8726 | 0.5171 | 0.4456 | 0.6159 | 280.10 |
+
+- Adding 2-hop `SAGEConv` message passing boosted neural PR-AUC by **+19.50 percentage points** (`0.4915` vs `0.2965`) and Illicit F1 by **+7.55 pp** over `TabularMLP` on the exact same node features.
+- Consistent with Weber et al. (2019), `XGBoost` outperforms deep neural models on Elliptic because the 165 features already include 72 engineered 1-hop graph aggregates and later Bitcoin steps (`t >= 43`) undergo darknet-market shutdown distribution shift (`val PR-AUC` dropped from `0.9560` to `0.4915` on `35..49`).
+- NetworkX extracted top suspicious test components including a `15`-node cluster at `t=37` containing `11` confirmed illicit transactions (hub `txId 13735016`, degree `11`) and a `35`-node cluster at `t=40` (`6` confirmed illicit + `18` unknown nodes, hub `txId 98605556`):
+
+![Elliptic Suspicious Clusters](graph-fraud/outputs/suspicious_clusters.png)
+
+---
+
+## 16. License
 
 This project is licensed under the MIT License.
