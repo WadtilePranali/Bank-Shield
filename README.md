@@ -435,6 +435,90 @@ Implemented a complete Encoder-Decoder Transformer from primitive PyTorch operat
 
 ---
 
-## 17. License
+## 17. Unified Results Summary, Architecture, Demo & Limitations
+
+### End-to-End Portfolio Architecture
+
+```mermaid
+flowchart LR
+  UI["React Portal (Vite)"] -->|JWT + HTTPS| API["Node.js / Express API"]
+  API -->|SQL Audit & RBAC| PG["PostgreSQL"]
+  API -->|Real-Time Score| ML["FastAPI ml-service (/predict, /explain)"]
+  ML -->|Top-5 SHAP + Thresholds| XGB["XGBoost Fraud Model"]
+
+  ML -->|/investigate| AGT["Tool-Grounded Agent"]
+  AGT -->|Read-only URI SQL| SQ["SQLite (PaySim Sample)"]
+  AGT -->|Score & SHAP| XGB
+
+  ML -->|/rag/ask, /rag/sources| RAG["FAISS Cosine RAG (all-MiniLM-L6-v2)"]
+  RAG --> DOCS["8 Public Compliance Guides"]
+
+  FT["Phase 5: PyTorch DistilBERT (banking77)"] -.->|Finetuned vs Zero-Shot| ML
+  GNN["Phase 6: Standalone graph-fraud (Elliptic PyG SAGEConv + NetworkX)"]
+  TF["Phase 7: transformer-from-scratch (PyTorch Seq2Seq)"]
+```
+
+### Fresh Clone Quickstart
+
+```powershell
+git clone https://github.com/WadtilePranali/Bank-Shield.git
+cd Bank-Shield
+python -m venv ml-service/venv
+./ml-service/venv/Scripts/pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+pytest ml-service/tests/ graph-fraud/tests/ transformer-from-scratch/tests/ -v
+```
+
+> Copy `ml-service/.env.example`, `server/.env.example`, and `client/.env.example` to `.env` inside each folder when running the full web stack. Raw datasets (`data/raw/`) and `.joblib`/`.pt` weights are excluded from Git by design; `FraudDetector` runs safely with its rule-calibrated fallback when `.joblib` weights are absent.
+
+### Master Benchmark Table (All Measured on Repo Code & Data)
+
+| Phase | Task / Experiment | Metric Highlights (Verified Runs) | Code Location |
+|---|---|---|---|
+| **Phase 1** | PaySim Leakage Audit (`6.36M` rows) | Leaky `PR-AUC 0.9994` vs No-Balance `PR-AUC 0.3470` (`amount ≈ oldbalanceOrg` = `99.10%` fraud artifact) | [audit_paysim.py](ml-service/app/training/audit_paysim.py) |
+| **Phase 2** | Investigation Agent + Hardening | Read-only SQLite + SHAP + hallucination verifier (`68` tests green at push) | [investigator.py](ml-service/app/agent/investigator.py) |
+| **Phase 3** | 55-Case Fraud LLM Eval | Grounded agent `100%` acc (`17.1 ms`); `SmolLM2-135M` `36.4%` (`13.6 s`); `flan-t5-small` `18.2%` (`538.5 ms`); hosted `not run` | [runner.py](ml-service/app/eval/runner.py) |
+| **Phase 4** | Payment Compliance RAG (`34` pairs) | `all-MiniLM-L6-v2 + heading_aware`: **97.06% R@1**, **100% R@5**, **0.9853 MRR** (`11.61 ms`) vs fixed window `85.29% R@1` | [eval_rag.py](ml-service/app/rag/eval_rag.py) |
+| **Phase 5** | Fine-Tuning vs Prompting (`240` test rows) | Fine-tuned DistilBERT **86.25% acc / 85.90% F1** (`47.4 ms`) vs zero-shot `flan-t5-small` `16.67%` (`378.0 ms`) | [compare_prompting.py](ml-service/app/finetune/compare_prompting.py) |
+| **Phase 6** | Elliptic GNN vs Baselines (`t=35..49`) | `XGBoost` **0.7865 PR-AUC** vs `PyG GraphSAGE` **0.4915 PR-AUC** (+19.50 pp vs `TabularMLP 0.2965`) | [run_experiment.py](graph-fraud/run_experiment.py) |
+| **Phase 7** | Transformer From Scratch (CPU) | **99.00% exact sequence match** / **99.66% token acc** (`171,863` params, `68.01 s`) | [train_toy.py](transformer-from-scratch/train_toy.py) |
+
+### Demo API Examples
+
+**1. Real-time XGBoost + SHAP Scoring (`POST /predict`):**
+```json
+// Request
+{"amount": 25000, "hour_of_day": 2, "transactions_1h": 6, "is_new_device": 1, "country_mismatch": 1}
+
+// Response excerpt (exact fields verified by tests)
+{"fraud_probability": 0.96, "risk_score": 96.0, "risk_level": "critical", "decision": "BLOCK"}
+```
+
+**2. Grounded Investigation Agent (`POST /investigate`):**
+```json
+// Request
+{"transaction_id": "TXN-...", "question": "Why was this transaction flagged?"}
+
+// Response returns structured tool evidence, top SHAP features, grounded narrative, and recommended action
+```
+
+**3. Cited Compliance RAG (`POST /rag/ask`):**
+```json
+// Request
+{"question": "What does PSD2 Dynamic Linking require for electronic payments?", "top_k": 3}
+
+// Response returns grounded "[1]" cited answer referencing European Banking Authority PSD2 RTS URL
+```
+
+### Known Limitations & Interview Reference
+
+- **PaySim simulator realism:** Synthetic PaySim transfer/cash-out scripts create deterministic drain signatures (`amount ≈ oldbalanceOrg`), so fiat production deployment requires real customer behavioral baselines rather than raw PaySim weights.
+- **Hosted LLM evaluations:** Live Groq/Gemini/OpenRouter comparison rows are marked `not run` because no API key is shipped in `.env`; supply any key and rerun `python -m app.eval.runner` or `python -m app.finetune.compare_prompting`.
+- **CPU scaling:** DistilBERT was evaluated on the 6 fraud/security classes of `banking77` locally on CPU; full 77-class GPU training is provided in [phase5_distilbert_colab.ipynb](ml-service/notebooks/phase5_distilbert_colab.ipynb).
+- **Bitcoin vs. banking boundary:** [graph-fraud/](graph-fraud/README.md) is intentionally isolated from fiat card scoring.
+- **Deep-dive Q&A:** See [INTERVIEW_NOTES.md](INTERVIEW_NOTES.md) for 7 architecture trade-offs and 20 code-grounded interview questions and answers.
+
+---
+
+## 18. License
 
 This project is licensed under the MIT License.
