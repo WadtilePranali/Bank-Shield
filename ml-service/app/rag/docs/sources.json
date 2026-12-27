@@ -1,0 +1,66 @@
+[
+  {
+    "doc_id": "nist_sp_800_63b",
+    "filename": "nist_sp_800_63b_auth.md",
+    "title": "NIST SP 800-63B: Digital Identity Guidelines - Authentication and Lifecycle Management",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+    "topic": "MFA, AAL2/AAL3, OTP security, session management"
+  },
+  {
+    "doc_id": "pci_dss_v4_controls",
+    "filename": "pci_dss_v4_controls.md",
+    "title": "PCI DSS v4.0 Payment Card Security Requirements Summary",
+    "publisher": "PCI Security Standards Council",
+    "url": "https://www.pcisecuritystandards.org/document_library/",
+    "topic": "Cardholder data protection, PAN masking, tokenization, logging"
+  },
+  {
+    "doc_id": "rbi_digital_payment_security",
+    "filename": "rbi_digital_payment_security.md",
+    "title": "RBI Master Direction on Digital Payment Security Controls",
+    "publisher": "Reserve Bank of India (RBI)",
+    "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12032",
+    "topic": "Cooling-off periods, velocity caps, mobile banking & UPI controls"
+  },
+  {
+    "doc_id": "psd2_sca_rts",
+    "filename": "psd2_sca_rts.md",
+    "title": "PSD2 Regulatory Technical Standards on Strong Customer Authentication (SCA)",
+    "publisher": "European Banking Authority (EBA)",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32018R0389",
+    "topic": "Dynamic linking, two-factor independence, transaction risk analysis (TRA) exemptions"
+  },
+  {
+    "doc_id": "ffiec_auth_guidance",
+    "filename": "ffiec_auth_guidance.md",
+    "title": "FFIEC Authentication and Access to Financial Institution Services and Systems",
+    "publisher": "Federal Financial Institutions Examination Council (FFIEC)",
+    "url": "https://www.ffiec.gov/guidance/Authentication-and-Access-to-Financial-Institution-Services-and-Systems.pdf",
+    "topic": "Layered security, anomaly detection, device profiling, ATO prevention"
+  },
+  {
+    "doc_id": "fatf_red_flags",
+    "filename": "fatf_aml_red_flags.md",
+    "title": "FATF Red Flag Indicators of Money Laundering and Fraudulent Structuring",
+    "publisher": "Financial Action Task Force (FATF)",
+    "url": "https://www.fatf-gafi.org/en/topics/methods-and-trends.html",
+    "topic": "Money mules, structuring/smurfing, rapid pass-through transfers, high-risk jurisdictions"
+  },
+  {
+    "doc_id": "nacha_ach_fraud",
+    "filename": "nacha_ach_fraud.md",
+    "title": "Nacha Operating Rules: ACH Fraud Monitoring and WEB Debit Account Validation",
+    "publisher": "Nacha",
+    "url": "https://www.nacha.org/rules/fraud-monitoring-rules",
+    "topic": "ACH debit validation, first-time micro-deposits, return rate thresholds"
+  },
+  {
+    "doc_id": "emv_3ds_cnp",
+    "filename": "emv_3ds_cnp.md",
+    "title": "EMV 3-D Secure & Card-Not-Present Fraud Prevention Controls",
+    "publisher": "EMVCo",
+    "url": "https://www.emvco.com/emv-technologies/3-d-secure/",
+    "topic": "3DS2 risk-based frictionless flow, AVS/CVV, card testing and BIN attacks"
+  }
+]

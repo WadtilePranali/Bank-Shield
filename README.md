@@ -332,6 +332,32 @@ Full trade-off write-up: [BENCHMARK_TRADE_OFFS.md](ml-service/app/eval/BENCHMARK
 
 ---
 
-## 13. License
+## 13. Phase 4: Payment & Fraud-Prevention RAG App
+
+A Retrieval-Augmented Generation (RAG) compliance assistant indexes 8 public payment-security and AML guides (`ml-service/app/rag/docs/sources.json` records every title, publisher, and URL) using Hugging Face `SentenceTransformer` embeddings and a normalized `faiss.IndexFlatIP` cosine store.
+
+### Endpoints & Evaluation Command
+
+- `GET /rag/sources` — lists indexed public guides, publishers, source URLs, and chunk counts.
+- `POST /rag/ask` — returns a grounded extractive answer with inline `[1]`–`[3]` citations and refuses off-topic queries below the `0.25` similarity floor.
+
+```powershell
+cd ml-service
+.\venv\Scripts\python.exe -m app.rag.eval_rag
+```
+
+### Measured Retrieval Benchmark (34 Question-to-Passage Pairs, CPU)
+
+| Setup | Chunks | Recall@1 | Recall@5 | MRR | Median Query Latency (ms) |
+|---|---:|---:|---:|---:|---:|
+| `all-MiniLM-L6-v2` + `fixed_80_overlap_20` | 25 | 85.29% | 100.0% | 0.9216 | 9.99 |
+| `all-MiniLM-L6-v2` + `heading_aware` | 24 | 97.06% | 100.0% | 0.9853 | 11.61 |
+| `BAAI/bge-small-en-v1.5` + `heading_aware` | 24 | 94.12% | 100.0% | 0.9706 | 59.73 |
+
+Heading-aware chunking (`##` sections prefixed with document title) boosted Recall@1 by +11.77 percentage points over naive fixed 80-word windows while keeping median CPU query latency at ~11.6 ms. Results are saved in [rag_eval_results.json](ml-service/app/rag/rag_eval_results.json).
+
+---
+
+## 14. License
 
 This project is licensed under the MIT License.

@@ -49,6 +49,8 @@ datasets/
 .chroma/
 chroma_db/
 faiss_index/
+data/rag_index/
+*.faiss
 
 # Large ML model weights & artifacts
 *.joblib

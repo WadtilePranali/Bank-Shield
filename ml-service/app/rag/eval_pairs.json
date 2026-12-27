@@ -1,0 +1,206 @@
+[
+  {
+    "id": "q01",
+    "query": "Which NIST authenticator level requires phishing-resistant hardware tokens such as FIDO2 or WebAuthn?",
+    "expected_doc_id": "nist_sp_800_63b",
+    "expected_keywords": ["aal3", "fido2", "webauthn"]
+  },
+  {
+    "id": "q02",
+    "query": "Why does NIST SP 800-63B restrict SMS and PSTN voice OTP for high-value financial approvals?",
+    "expected_doc_id": "nist_sp_800_63b",
+    "expected_keywords": ["sim swapping", "ss7", "restricted"]
+  },
+  {
+    "id": "q03",
+    "query": "What is the maximum number of consecutive failed authentication attempts before NIST requires rate limiting?",
+    "expected_doc_id": "nist_sp_800_63b",
+    "expected_keywords": ["100", "rate limiting", "12 hours"]
+  },
+  {
+    "id": "q04",
+    "query": "How long can an AAL2 session remain active before mandatory session re-authentication or inactivity timeout?",
+    "expected_doc_id": "nist_sp_800_63b",
+    "expected_keywords": ["12 hours", "15 minutes", "re-authentication"]
+  },
+  {
+    "id": "q05",
+    "query": "Under PCI DSS v4.0, can CVV2 security codes or magnetic stripe track data be stored encrypted after authorization?",
+    "expected_doc_id": "pci_dss_v4_controls",
+    "expected_keywords": ["cvv2", "never be stored", "requirement 3"]
+  },
+  {
+    "id": "q06",
+    "query": "Which digits of a Primary Account Number are permitted to be visible when PAN masking is applied in dashboards?",
+    "expected_doc_id": "pci_dss_v4_controls",
+    "expected_keywords": ["first six", "last four", "tokenization"]
+  },
+  {
+    "id": "q07",
+    "query": "How does tokenization protect fraud model training datasets from exposing raw cardholder numbers?",
+    "expected_doc_id": "pci_dss_v4_controls",
+    "expected_keywords": ["surrogate tokens", "tokenization", "card numbers"]
+  },
+  {
+    "id": "q08",
+    "query": "What fields must be logged under PCI DSS Requirement 10 for fraud rule changes and admin actions?",
+    "expected_doc_id": "pci_dss_v4_controls",
+    "expected_keywords": ["ntp", "tamper-evident", "requirement 10"]
+  },
+  {
+    "id": "q09",
+    "query": "What 24-hour protective control does RBI prescribe immediately after adding a new beneficiary or changing mobile devices?",
+    "expected_doc_id": "rbi_digital_payment_security",
+    "expected_keywords": ["cooling-off", "24 hours", "velocity caps"]
+  },
+  {
+    "id": "q10",
+    "query": "When should a mobile banking app terminate an active user session according to RBI digital payment rules?",
+    "expected_doc_id": "rbi_digital_payment_security",
+    "expected_keywords": ["root", "screen-sharing", "simultaneous"]
+  },
+  {
+    "id": "q11",
+    "query": "What information must real-time RBI payment alerts contain when notifying a customer of a transaction?",
+    "expected_doc_id": "rbi_digital_payment_security",
+    "expected_keywords": ["provisional holds", "freeze", "zero-liability"]
+  },
+  {
+    "id": "q12",
+    "query": "What are the three independent categories for Strong Customer Authentication under PSD2?",
+    "expected_doc_id": "psd2_sca_rts",
+    "expected_keywords": ["knowledge", "possession", "inherence"]
+  },
+  {
+    "id": "q13",
+    "query": "What does PSD2 Article 5 Dynamic Linking require if a payment amount or recipient IBAN changes mid-flow?",
+    "expected_doc_id": "psd2_sca_rts",
+    "expected_keywords": ["dynamic linking", "exact transaction amount", "invalid"]
+  },
+  {
+    "id": "q14",
+    "query": "What fraud-rate ceilings allow a payment provider to claim a PSD2 Transaction Risk Analysis exemption up to 500 EUR?",
+    "expected_doc_id": "psd2_sca_rts",
+    "expected_keywords": ["0.01%", "0.13%", "500 eur"]
+  },
+  {
+    "id": "q15",
+    "query": "Why does FFIEC consider static knowledge-based questions insufficient for high-risk banking transfers?",
+    "expected_doc_id": "ffiec_auth_guidance",
+    "expected_keywords": ["layered security", "impossible travel", "device fingerprint"]
+  },
+  {
+    "id": "q16",
+    "query": "What multi-step attack sequence characterizes an Account Takeover according to FFIEC guidance?",
+    "expected_doc_id": "ffiec_auth_guidance",
+    "expected_keywords": ["account takeover", "password reset", "available balance"]
+  },
+  {
+    "id": "q17",
+    "query": "How should commercial wire requests be verified out-of-band to stop Business Email Compromise?",
+    "expected_doc_id": "ffiec_auth_guidance",
+    "expected_keywords": ["callback verification", "verified phone numbers", "business email compromise"]
+  },
+  {
+    "id": "q18",
+    "query": "What FATF pattern is signaled when deposits are split slightly below statutory reporting thresholds over 24 hours?",
+    "expected_doc_id": "fatf_red_flags",
+    "expected_keywords": ["structuring", "smurfing", "reporting thresholds"]
+  },
+  {
+    "id": "q19",
+    "query": "How do money mule pass-through accounts behave regarding incoming funds and remaining balances?",
+    "expected_doc_id": "fatf_red_flags",
+    "expected_keywords": ["money mule", "100%", "near-zero balance"]
+  },
+  {
+    "id": "q20",
+    "query": "When do cross-border country mismatches require Enhanced Due Diligence and payment holds?",
+    "expected_doc_id": "fatf_red_flags",
+    "expected_keywords": ["country_mismatch", "enhanced due diligence", "shell merchants"]
+  },
+  {
+    "id": "q21",
+    "query": "Who must deploy a commercially reasonable fraud detection system for internet-initiated WEB ACH debits?",
+    "expected_doc_id": "nacha_ach_fraud",
+    "expected_keywords": ["web debits", "originators", "credit push"]
+  },
+  {
+    "id": "q22",
+    "query": "What account validation methods does Nacha accept before a first-time online consumer WEB debit?",
+    "expected_doc_id": "nacha_ach_fraud",
+    "expected_keywords": ["micro-deposit", "prenote", "first-use"]
+  },
+  {
+    "id": "q23",
+    "query": "What is the Nacha unauthorized ACH debit return rate threshold covering reason codes R05, R07, R10, and R29?",
+    "expected_doc_id": "nacha_ach_fraud",
+    "expected_keywords": ["0.5%", "3.0%", "15.0%"]
+  },
+  {
+    "id": "q24",
+    "query": "How does EMV 3-D Secure 2 decide between a frictionless flow and an interactive challenge flow?",
+    "expected_doc_id": "emv_3ds_cnp",
+    "expected_keywords": ["frictionless", "access control server", "100 risk signals"]
+  },
+  {
+    "id": "q25",
+    "query": "Which traffic pattern alerts card issuers to automated Card-Not-Present card testing and BIN enumeration?",
+    "expected_doc_id": "emv_3ds_cnp",
+    "expected_keywords": ["card testing", "bin", "small-amount"]
+  },
+  {
+    "id": "q26",
+    "query": "Why do fraudsters target gift-card and digital goods merchant categories in Card-Not-Present fraud?",
+    "expected_doc_id": "emv_3ds_cnp",
+    "expected_keywords": ["gift-card", "avs", "chargebacks"]
+  },
+  {
+    "id": "q27",
+    "query": "How should banks prioritize TOTP or FIDO2 over SMS codes when securing beneficiary registration?",
+    "expected_doc_id": "nist_sp_800_63b",
+    "expected_keywords": ["fido2", "totp", "sms"]
+  },
+  {
+    "id": "q28",
+    "query": "How are audit logs checked daily to detect unauthorized bulk PAN exports under PCI DSS?",
+    "expected_doc_id": "pci_dss_v4_controls",
+    "expected_keywords": ["siem", "bulk pan exports", "daily"]
+  },
+  {
+    "id": "q29",
+    "query": "How does SIM and hardware device binding prevent remote overlay fraud during mobile banking OTP entry?",
+    "expected_doc_id": "rbi_digital_payment_security",
+    "expected_keywords": ["overlay", "device binding", "hardware"]
+  },
+  {
+    "id": "q30",
+    "query": "Which PSD2 fraud-rate ceiling applies to remote payments capped at 250 EUR?",
+    "expected_doc_id": "psd2_sca_rts",
+    "expected_keywords": ["0.06%", "250 eur", "tra"]
+  },
+  {
+    "id": "q31",
+    "query": "Which behavioral velocity features should be paired with amount z-scores to detect account takeover?",
+    "expected_doc_id": "ffiec_auth_guidance",
+    "expected_keywords": ["transactions_1h", "is_new_device", "z-scores"]
+  },
+  {
+    "id": "q32",
+    "query": "How does rapid pass-through cash-out immediately after inbound transfers relate to FATF mule typologies?",
+    "expected_doc_id": "fatf_red_flags",
+    "expected_keywords": ["intermediaries", "oldbalanceorg", "crypto"]
+  },
+  {
+    "id": "q33",
+    "query": "What is the overall Nacha ACH debit return rate threshold above which KYC remediation is triggered?",
+    "expected_doc_id": "nacha_ach_fraud",
+    "expected_keywords": ["15.0%", "overall", "kyc"]
+  },
+  {
+    "id": "q34",
+    "query": "How does 3DS2 liability shift interact with AVS and CVV checks on high-risk digital merchants?",
+    "expected_doc_id": "emv_3ds_cnp",
+    "expected_keywords": ["liability shift", "3ds2", "high_risk_merchant"]
+  }
+]

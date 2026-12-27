@@ -85,7 +85,14 @@ def test_build_eval_cases_and_smoke_runner(tmp_path):
     assert len(cases) == 55
     assert all(c["needs_manual_review"] is True for c in cases)
 
-    report = run_benchmark(cases_path=cases_file, db_path=db_file, limit=12, skip_hf=True)
+    report = run_benchmark(
+        cases_path=cases_file,
+        db_path=db_file,
+        limit=12,
+        skip_hf=True,
+        results_path=tmp_path / "results.json",
+        tradeoffs_path=tmp_path / "tradeoffs.md",
+    )
     assert report["num_cases"] == 12
     assert report["models"][0]["status"] == "evaluated"
     assert report["models"][0]["factual_accuracy"] == 1.0

@@ -1,0 +1,41 @@
+{
+  "num_eval_pairs": 34,
+  "setups": [
+    {
+      "setup_name": "sentence-transformers/all-MiniLM-L6-v2 | fixed_80_overlap_20",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_strategy": "fixed_80_overlap_20",
+      "num_pairs": 34,
+      "num_chunks": 25,
+      "index_build_ms": 49605.67,
+      "recall_at_1": 0.8529,
+      "recall_at_5": 1.0,
+      "mrr": 0.9216,
+      "query_latency_median_ms": 9.99
+    },
+    {
+      "setup_name": "sentence-transformers/all-MiniLM-L6-v2 | heading_aware",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_strategy": "heading_aware",
+      "num_pairs": 34,
+      "num_chunks": 24,
+      "index_build_ms": 356.58,
+      "recall_at_1": 0.9706,
+      "recall_at_5": 1.0,
+      "mrr": 0.9853,
+      "query_latency_median_ms": 11.61
+    },
+    {
+      "setup_name": "BAAI/bge-small-en-v1.5 | heading_aware",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "chunk_strategy": "heading_aware",
+      "num_pairs": 34,
+      "num_chunks": 24,
+      "index_build_ms": 53042.93,
+      "recall_at_1": 0.9412,
+      "recall_at_5": 1.0,
+      "mrr": 0.9706,
+      "query_latency_median_ms": 59.73
+    }
+  ]
+}

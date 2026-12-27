@@ -260,6 +260,8 @@ def run_benchmark(
     db_path: Path = DEFAULT_DB_PATH,
     limit: int | None = None,
     skip_hf: bool = False,
+    results_path: Path = RESULTS_JSON_PATH,
+    tradeoffs_path: Path = TRADEOFFS_MD_PATH,
 ) -> dict[str, Any]:
     if not cases_path.exists():
         build_eval_cases(db_path=db_path, output_path=cases_path)
@@ -309,13 +311,13 @@ def run_benchmark(
         "manual_review_pending": sum(1 for c in cases if c.get("needs_manual_review")),
         "models": summaries,
     }
-    RESULTS_JSON_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    _write_tradeoffs_md(report)
-    print(f"[eval] Saved benchmark results to {RESULTS_JSON_PATH}")
+    results_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    _write_tradeoffs_md(report, tradeoffs_path=tradeoffs_path)
+    print(f"[eval] Saved benchmark results to {results_path}")
     return report
 
 
-def _write_tradeoffs_md(report: dict[str, Any]) -> None:
+def _write_tradeoffs_md(report: dict[str, Any], tradeoffs_path: Path = TRADEOFFS_MD_PATH) -> None:
     lines = [
         "# Phase 3 LLM Evaluation Benchmark & Trade-offs",
         "",
@@ -341,7 +343,7 @@ def _write_tradeoffs_md(report: dict[str, Any]) -> None:
         "2. **Local CPU Inference Latency vs. Hosted API:** Local Transformers inference on CPU adds multi-hundred-millisecond latency per narrative (`>500 ms` p95), whereas real-time transaction blocking (`<110 ms`) must remain strictly driven by XGBoost + TreeSHAP, reserving LLM synthesis for asynchronous analyst briefs.",
         "3. **Hosted LLM vs. Local Privacy:** Hosted APIs improve fluency and adherence on complex questions at low per-1k cost, but sending raw customer PII outside bank infrastructure introduces compliance constraints (DPDP Act / GDPR), motivating anonymized/aggregate evidence prompts or on-prem GPU hosting.",
     ])
-    TRADEOFFS_MD_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    tradeoffs_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main() -> None:
