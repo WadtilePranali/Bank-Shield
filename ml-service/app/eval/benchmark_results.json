@@ -1,0 +1,26 @@
+{
+  "num_cases": 12,
+  "manual_review_pending": 12,
+  "models": [
+    {
+      "model": "deterministic-grounded-agent",
+      "status": "evaluated",
+      "num_cases": 12,
+      "factual_accuracy": 1.0,
+      "mean_fact_score": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "unsupported_claims_count": 0,
+      "tool_call_success_rate": 1.0,
+      "latency_median_ms": 20.09,
+      "latency_p95_ms": 20.73,
+      "avg_input_tokens": 14.0,
+      "avg_output_tokens": 94.0,
+      "cost_per_1k_requests_usd": 0.0
+    },
+    {
+      "model": "hosted-llm (Groq / Gemini / OpenRouter)",
+      "status": "not_run",
+      "reason": "No hosted API key set (GROQ_API_KEY, GEMINI_API_KEY, or OPENROUTER_API_KEY)."
+    }
+  ]
+}

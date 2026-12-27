@@ -308,6 +308,30 @@ cd ml-service
 
 ---
 
-## 12. License
+## 12. Phase 3: LLM Evaluation Benchmark
+
+A 55-case fraud-explanation benchmark (`ml-service/app/eval/fraud_explanation_eval_cases.json`, every case tagged `needs_manual_review: true`) evaluates narrative grounding against expected transaction facts across deterministic, local Hugging Face CPU models, and an optional hosted LLM adapter (`GROQ_API_KEY`, `GEMINI_API_KEY`, or `OPENROUTER_API_KEY`).
+
+### Re-run with One Command
+
+```powershell
+cd ml-service
+.\venv\Scripts\python.exe -m app.eval.runner
+```
+
+### Measured Benchmark Results (55 Cases, CPU)
+
+| Model | Status | Factual Accuracy | Unsupported Claim Rate | Tool-Call Success | Median Latency (ms) | p95 Latency (ms) | Cost / 1k Req (USD) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `deterministic-grounded-agent` | evaluated | 100.0% | 3.6% | 100.0% | 17.1 | 19.1 | $0.0000 |
+| `HuggingFaceTB/SmolLM2-135M-Instruct (CPU)` | evaluated | 36.4% | 9.1% | 100.0% | 13582.6 | 17493.8 | $0.0000 |
+| `google/flan-t5-small (CPU)` | evaluated | 18.2% | 0.0% | 100.0% | 538.5 | 1133.7 | $0.0000 |
+| `hosted-llm (Groq / Gemini / OpenRouter)` | not run (no API key supplied) | — | — | — | — | — | — |
+
+Full trade-off write-up: [BENCHMARK_TRADE_OFFS.md](ml-service/app/eval/BENCHMARK_TRADE_OFFS.md) and machine-readable output [benchmark_results.json](ml-service/app/eval/benchmark_results.json).
+
+---
+
+## 13. License
 
 This project is licensed under the MIT License.
