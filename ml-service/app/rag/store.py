@@ -4,24 +4,27 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import faiss
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 from app.rag.loader import ChunkStrategy, RagChunk, chunk_documents
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_INDEX_DIR = PROJECT_ROOT / "data" / "rag_index"
 
-_MODEL_CACHE: dict[str, SentenceTransformer] = {}
+_MODEL_CACHE: dict[str, "SentenceTransformer"] = {}
 
 
-def get_embedding_model(model_name: str = DEFAULT_EMBEDDING_MODEL) -> SentenceTransformer:
+def get_embedding_model(model_name: str = DEFAULT_EMBEDDING_MODEL) -> "SentenceTransformer":
     """Cache SentenceTransformer instances across requests and evaluation runs."""
     if model_name not in _MODEL_CACHE:
+        from sentence_transformers import SentenceTransformer
+
         _MODEL_CACHE[model_name] = SentenceTransformer(model_name, device="cpu")
     return _MODEL_CACHE[model_name]
 
@@ -54,6 +57,8 @@ class RagIndex:
 
     def build(self, chunks: list[RagChunk] | None = None) -> "RagIndex":
         """Encode all chunks, L2-normalize vectors, and populate IndexFlatIP."""
+        import faiss
+
         self.chunks = chunks if chunks is not None else chunk_documents(strategy=self.chunk_strategy)
         if not self.chunks:
             raise ValueError("Cannot build FAISS index with zero chunks.")
@@ -73,6 +78,8 @@ class RagIndex:
 
     def save(self, index_dir: Path = DEFAULT_INDEX_DIR) -> None:
         """Persist FAISS index and chunk provenance metadata to gitignored data/rag_index."""
+        import faiss
+
         if self.index is None:
             raise RuntimeError("Index has not been built yet.")
         index_dir.mkdir(parents=True, exist_ok=True)

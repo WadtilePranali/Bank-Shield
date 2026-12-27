@@ -2,18 +2,23 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from app.rag.service import RagService
+if TYPE_CHECKING:
+    from app.rag.service import RagService
 
 router = APIRouter()
-_rag_service: RagService | None = None
+_rag_service: "RagService | None" = None
 
 
-def get_rag_service() -> RagService:
+def get_rag_service() -> "RagService":
     global _rag_service
     if _rag_service is None:
+        from app.rag.service import RagService
+
         _rag_service = RagService()
     return _rag_service
 
