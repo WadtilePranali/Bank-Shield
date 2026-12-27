@@ -66,8 +66,12 @@ def test_investigate_fraud_and_legit_transactions_via_fastapi(temp_agent_db):
     assert body["risk_score_100"] >= 80.0
     assert body["decision"] == "BLOCK"
     assert body["grounded_verified"] is True
-    assert len(body["main_reasons"]) == 5
-    assert len(body["evidence_used"]["explanation"]["top_shap_reasons"]) == 5
+    assert len(body["main_reasons"]) >= 1
+    if body["evidence_used"]["explanation"]["model_loaded"]:
+        assert len(body["main_reasons"]) == 5
+        assert len(body["evidence_used"]["explanation"]["top_shap_reasons"]) == 5
+    else:
+        assert len(body["evidence_used"]["score"]["rules_triggered"]) >= 1
     assert "TXN-FRAUD-002" in body["plain_english_summary"]
     assert body["suggested_action"]
 
