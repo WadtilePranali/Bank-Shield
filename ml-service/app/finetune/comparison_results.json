@@ -1,0 +1,91 @@
+{
+  "dataset": "PolyAI/banking77 (6 fraud & card-security classes)",
+  "classes": [
+    "card_payment_not_recognised",
+    "cash_withdrawal_not_recognised",
+    "compromised_card",
+    "direct_debit_payment_not_recognised",
+    "lost_or_stolen_card",
+    "transfer_not_received_by_recipient"
+  ],
+  "splits": {
+    "train": 721,
+    "val": 127,
+    "test_untouched": 240
+  },
+  "models": [
+    {
+      "model": "distilbert-base-uncased (fine-tuned PyTorch, cpu)",
+      "status": "evaluated",
+      "device": "cpu",
+      "train_examples": 721,
+      "val_examples": 127,
+      "epochs": 3,
+      "train_wall_seconds": 323.41,
+      "train_cost_usd": 0.0,
+      "inference_cost_per_1k_usd": 0.0,
+      "best_val_macro_f1": 0.8822,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.6392,
+          "val_accuracy": 0.8189,
+          "val_macro_f1": 0.7573
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8933,
+          "val_accuracy": 0.874,
+          "val_macro_f1": 0.8515
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5166,
+          "val_accuracy": 0.9055,
+          "val_macro_f1": 0.8822
+        }
+      ],
+      "accuracy": 0.8625,
+      "macro_f1": 0.859,
+      "per_class_f1": {
+        "card_payment_not_recognised": 0.8409,
+        "cash_withdrawal_not_recognised": 0.8706,
+        "compromised_card": 0.7164,
+        "direct_debit_payment_not_recognised": 0.9189,
+        "lost_or_stolen_card": 0.8434,
+        "transfer_not_received_by_recipient": 0.9639
+      },
+      "latency_median_ms": 47.4,
+      "latency_p95_ms": 53.19,
+      "num_test_examples": 240
+    },
+    {
+      "model": "google/flan-t5-small (zero-shot prompting, CPU)",
+      "status": "evaluated",
+      "device": "cpu",
+      "train_examples": 0,
+      "train_wall_seconds": 0.0,
+      "train_cost_usd": 0.0,
+      "inference_cost_per_1k_usd": 0.0,
+      "accuracy": 0.1667,
+      "macro_f1": 0.0476,
+      "unparseable_rate": 0.0,
+      "per_class_f1": {
+        "card_payment_not_recognised": 0.2857,
+        "cash_withdrawal_not_recognised": 0.0,
+        "compromised_card": 0.0,
+        "direct_debit_payment_not_recognised": 0.0,
+        "lost_or_stolen_card": 0.0,
+        "transfer_not_received_by_recipient": 0.0
+      },
+      "latency_median_ms": 377.96,
+      "latency_p95_ms": 409.86,
+      "num_test_examples": 240
+    },
+    {
+      "model": "hosted-llm (zero-shot prompting)",
+      "status": "not_run",
+      "reason": "No hosted API key set (GROQ_API_KEY, GEMINI_API_KEY, or OPENROUTER_API_KEY)."
+    }
+  ]
+}

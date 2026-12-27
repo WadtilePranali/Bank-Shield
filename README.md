@@ -358,6 +358,31 @@ Heading-aware chunking (`##` sections prefixed with document title) boosted Reca
 
 ---
 
-## 14. License
+## 14. Phase 5: Fine-Tuning DistilBERT vs. Prompting
+
+Compares a fine-tuned PyTorch classifier (`distilbert-base-uncased`, 3 epochs, `AdamW`, linear warmup) against zero-shot LLM prompting on the exact same **240 untouched test examples** across 6 fraud and card-security classes from `PolyAI/banking77` (`721` deduplicated train / `127` validation / `240` test).
+
+### Reproduce / Run
+
+```powershell
+cd ml-service
+.\venv\Scripts\python.exe -m app.finetune.compare_prompting
+```
+
+For full-77-class GPU training without a local GPU, open [phase5_distilbert_colab.ipynb](ml-service/notebooks/phase5_distilbert_colab.ipynb) in Google Colab.
+
+### Measured Results (240 Untouched Test Complaints, CPU)
+
+| Approach | Accuracy | Macro F1 | Median Latency (ms) | p95 Latency (ms) | Train Time & Cost |
+|---|---:|---:|---:|---:|---:|
+| `distilbert-base-uncased` (PyTorch fine-tuned) | **86.25%** | **85.90%** | **47.40** | **53.19** | 323.41 s on CPU (\$0.00) |
+| `google/flan-t5-small` (zero-shot prompting) | 16.67% | 4.76% | 377.96 | 409.86 | 0 s (\$0.00) |
+| `hosted-llm` (Groq / Gemini / OpenRouter) | not run | not run | — | — | not run (no API key supplied) |
+
+Per-class test F1 of fine-tuned DistilBERT ranged from `0.7164` (`compromised_card`) to `0.9639` (`transfer_not_received_by_recipient`), whereas zero-shot `flan-t5-small` suffered severe label bias (`card_payment_not_recognised` only) while running ~8.0x slower per query. Full metrics & trade-offs: [comparison_results.json](ml-service/app/finetune/comparison_results.json) and [FINETUNE_TRADE_OFFS.md](ml-service/app/finetune/FINETUNE_TRADE_OFFS.md).
+
+---
+
+## 15. License
 
 This project is licensed under the MIT License.

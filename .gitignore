@@ -50,6 +50,7 @@ datasets/
 chroma_db/
 faiss_index/
 data/rag_index/
+data/models/
 *.faiss
 
 # Large ML model weights & artifacts
