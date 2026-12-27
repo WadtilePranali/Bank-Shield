@@ -1,0 +1,127 @@
+{
+  "task": "Variable-length token sequence reversal (lengths 4..10, vocab 20 + PAD/BOS/EOS)",
+  "architecture": {
+    "d_model": 64,
+    "num_heads": 4,
+    "num_layers": 2,
+    "d_ff": 128,
+    "trainable_parameters": 171863
+  },
+  "train_samples": 3200,
+  "test_samples": 400,
+  "epochs": 24,
+  "train_seconds": 68.01,
+  "final_test_metrics": {
+    "exact_sequence_accuracy": 0.99,
+    "token_accuracy": 0.9966
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 3.1555,
+      "exact_sequence_accuracy": 0.0,
+      "token_accuracy": 0.1609
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.4258,
+      "exact_sequence_accuracy": 0.7875,
+      "token_accuracy": 0.9194
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.1946,
+      "exact_sequence_accuracy": 0.99,
+      "token_accuracy": 0.9966
+    }
+  ],
+  "decoded_examples": [
+    {
+      "input_tokens": [
+        15,
+        18,
+        16,
+        9,
+        9,
+        15,
+        4,
+        16,
+        17,
+        17
+      ],
+      "expected_reversed": [
+        17,
+        17,
+        16,
+        4,
+        15,
+        9,
+        9,
+        16,
+        18,
+        15
+      ],
+      "predicted_tokens": [
+        17,
+        17,
+        16,
+        4,
+        15,
+        9,
+        9,
+        16,
+        18,
+        15
+      ]
+    },
+    {
+      "input_tokens": [
+        19,
+        13,
+        9,
+        10
+      ],
+      "expected_reversed": [
+        10,
+        9,
+        13,
+        19
+      ],
+      "predicted_tokens": [
+        10,
+        9,
+        13,
+        19
+      ]
+    },
+    {
+      "input_tokens": [
+        22,
+        19,
+        9,
+        15,
+        13,
+        18,
+        7
+      ],
+      "expected_reversed": [
+        7,
+        18,
+        13,
+        15,
+        9,
+        19,
+        22
+      ],
+      "predicted_tokens": [
+        7,
+        18,
+        13,
+        15,
+        9,
+        19,
+        22
+      ]
+    }
+  ]
+}

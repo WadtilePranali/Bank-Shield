@@ -414,6 +414,27 @@ Per-class test F1 of fine-tuned DistilBERT ranged from `0.7164` (`compromised_ca
 
 ---
 
-## 16. License
+## 16. Phase 7: Transformer From Scratch ("Attention Is All You Need")
+
+Implemented a complete Encoder-Decoder Transformer from primitive PyTorch operations (`nn.Linear`, `nn.Embedding`, `nn.LayerNorm`, `nn.Dropout` — zero calls to `nn.Transformer` or `nn.MultiheadAttention`) in [transformer-from-scratch/](transformer-from-scratch/PAPER_NOTES.md).
+
+### What Was Reproduced & What Differs
+
+- **Reproduced:** Scaled dot-product attention (`(Q K^T) / sqrt(d_k)` with padding and lower-triangular causal masks), multi-head query/key/value projections (`4` heads, `d_k = 16`), sinusoidal positional encodings, $\sqrt{d_{model}}$ embedding scaling, Post-LN residuals (`LayerNorm(x + Dropout(Sublayer(x)))`), cross-attention, and two-layer ReLU feed-forward networks.
+- **Scaled for CPU study:** `d_model=64`, `d_ff=128`, `N=2` encoder/decoder layers (`171,863` parameters vs 65M in paper base), `AdamW` + linear warmup + cosine decay, greedy autoregressive decoding, trained on variable-length sequence reversal (`lengths 4..10`, `3,200` train / `400` test sequences).
+
+### Run & Measured Results
+
+```powershell
+.\ml-service\venv\Scripts\python.exe transformer-from-scratch/train_toy.py
+.\ml-service\venv\Scripts\python.exe -m pytest transformer-from-scratch/tests/ -v
+```
+
+- **Training time (24 epochs, CPU):** `68.01 s` (`epoch 1` loss `3.1555` -> `epoch 12` loss `0.4258`, test seq acc `78.75%` -> `epoch 24` loss `0.1946`)
+- **Final untouched test accuracy (`400` sequences):** **99.00% exact sequence match**, **99.66% token accuracy** (results in [toy_results.json](transformer-from-scratch/toy_results.json)).
+
+---
+
+## 17. License
 
 This project is licensed under the MIT License.
